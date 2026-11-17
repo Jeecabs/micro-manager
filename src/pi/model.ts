@@ -9,7 +9,7 @@ import {
   type ToolCall,
   uuidv7,
 } from "@earendil-works/pi-ai";
-import { clampThinkingLevel } from "@earendil-works/pi-ai/compat";
+import { clampThinkingLevel } from "@earendil-works/pi-ai/models";
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 import type { ReviewMessage, ReviewModel, ReviewRequest, ReviewStep } from "../core/model.ts";
 import type { ThinkingLevel } from "../core/types.ts";
