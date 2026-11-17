@@ -18,6 +18,7 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Pi peer packages now require `>=1.4.0 <2.0.0`, the first Pi that loads `@earendil-works/pi-ai/models` in extensions.
 - Review behavior lives in a host-neutral core under `src/core`, with Pi and Claude Code adapters under `src/pi` and `src/claude-code`. Pi behavior is unchanged.
 - The `yaml` parser ships as a bundled file, so the Pi package has no runtime npm dependencies.
 

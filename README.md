@@ -10,7 +10,7 @@ Both hosts run the same review core: the same configuration files, limits, redac
 
 ## Requirements
 
-- Pi: Pi 0.84.0 or later, and Node.js 22.12.0 or later
+- Pi: Pi 1.4.0 or later, and Node.js 22.12.0 or later
 - Claude Code: version 2.1.287 or later. `grep` and `find` reviews also need [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) on `PATH`.
 
 ## Install and start
