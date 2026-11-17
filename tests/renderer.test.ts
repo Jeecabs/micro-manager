@@ -26,7 +26,7 @@ test("removes terminal controls from persisted names and notes", () => {
         ],
       },
     },
-    { expanded: false, outputPad: 0 },
+    { expanded: false, outputPad: 0, keyText: () => "", keyHint: () => "" },
     theme,
   );
 
@@ -53,7 +53,7 @@ test("sorts blockers first so a collapsed card never hides them", () => {
       timestamp: Date.now(),
       details: { notes: [nit, nit, nit, { note: "drops the batch", severity: "blocker" }] },
     },
-    { expanded: false, outputPad: 0 },
+    { expanded: false, outputPad: 0, keyText: () => "", keyHint: () => "" },
     theme,
   );
 

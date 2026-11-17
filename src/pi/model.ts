@@ -1,4 +1,5 @@
 import {
+  type JsonObject,
   type AssistantMessage,
   type Context,
   type Message,
@@ -88,7 +89,7 @@ function toPiMessage(message: ReviewMessage, model: Model<any>): Message {
     role: "assistant",
     content: [
       ...(message.text ? [{ type: "text" as const, text: message.text }] : []),
-      ...message.calls.map((call): ToolCall => ({ type: "toolCall", id: call.id, name: call.name, arguments: call.arguments })),
+      ...message.calls.map((call): ToolCall => ({ type: "toolCall", id: call.id, name: call.name, arguments: call.arguments as JsonObject })),
     ],
     api: model.api,
     provider: model.provider,

@@ -1,5 +1,5 @@
 import type { AgentTool } from "@earendil-works/pi-agent-core";
-import { validateToolArguments } from "@earendil-works/pi-ai";
+import { type JsonObject, validateToolArguments } from "@earendil-works/pi-ai";
 import {
   createFindTool,
   createGrepTool,
@@ -25,7 +25,7 @@ export function createPiWorkspace(cwd: string): Workspace {
         tool = createTool(name, root);
         tools.set(name, tool);
       }
-      const prepared = tool.prepareArguments ? (tool.prepareArguments(args) as Record<string, unknown>) : args;
+      const prepared = tool.prepareArguments ? (tool.prepareArguments(args) as JsonObject) : (args as JsonObject);
       const validated = validateToolArguments(tool, { type: "toolCall", id: callId, name, arguments: prepared });
       const result = await tool.execute(callId, validated, signal);
       return (result.content ?? []).map((block) =>
@@ -35,7 +35,7 @@ export function createPiWorkspace(cwd: string): Workspace {
   };
 }
 
-function createTool(name: MicroManagerToolName, cwd: string): AgentTool {
+function createTool(name: MicroManagerToolName, cwd: string): AgentTool<any> {
   if (name === "read") return createReadTool(cwd);
   if (name === "grep") return createGrepTool(cwd);
   if (name === "find") return createFindTool(cwd);
