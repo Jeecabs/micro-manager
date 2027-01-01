@@ -64,7 +64,7 @@
     "esbuild": "^0.28.2",
     "typebox": "^1.1.38",
     "typescript": "^5.9.3",
-    "yaml": "^2.8.1"
+    "yaml": "^2.9.1"
   },
   "engines": {
     "node": ">=22.12.0"
